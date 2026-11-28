@@ -14,7 +14,7 @@
 		"*__filltie*"
 	],
 	"LVS_FLATTEN": [
-		""
+		"*__endcap*"
 	],
 	"LVS_NOFLATTEN": [
 		""
