@@ -313,9 +313,9 @@ foreach cell { $ABSTRACT_CELLS } { ;# Set abstract cells and delete all their su
 				delete
 			}
 		}
-		lef nocheck vssd1 vssd2 vccd1 vccd2 vssa1 vssa2 vdda1 vdda2
-		lef write \$cell -hide -pinonly
 	}
+	lef nocheck vssd1 vssd2 vccd1 vccd2 vssa1 vssa2 vdda1 vdda2
+	lef write \$cell -hide -pinonly
 }
 set current_time [orig_clock seconds]
 puts "\nTIME: create abstract: [orig_clock format [expr {\$current_time - \$last_time}] -gmt true -format %H:%M:%S] \n"

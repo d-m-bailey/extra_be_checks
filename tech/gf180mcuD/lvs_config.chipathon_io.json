@@ -21,7 +21,7 @@
 		"*_CDNS_*"
 	],
 	"EXTRACT_ABSTRACT": [
-		""
+		"*gf180mcu_fd_io__brk5*"
 	],
 	"LVS_FLATTEN": [
 		""

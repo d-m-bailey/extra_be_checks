@@ -257,13 +257,13 @@ awk '
 /Circuit 2 .* will not flatten/ {print $4, "is a black box in the source"}
 ' $WORK_ROOT/lvs.report >$WORK_ROOT/lvs.unflattened
 awk -f $LVS_ROOT/tech/$PDK/known_abstract_filter.awk $WORK_ROOT/lvs.log |
-	grep -w -v $WORK_DIR/abstract.glob |
+	grep -w -v $WORK_DIR/ext/abstract.glob |
 	awk '
 /Matching pins/ {print $4, "is a black box in the layout and source"}
 /contains no devices/ {print $2, "contains no devices"}
 ' - >>$WORK_ROOT/lvs.unflattened
 if [[ -s $WORK_ROOT/lvs.unflattened ]]; then
-	if grep -q -w -v -f $WORK_ROOT/abstract.glob $WORK_ROOT/lvs.unflattened; then
+	if grep -q -w -v -f $WORK_ROOT/ext/abstract.glob $WORK_ROOT/lvs.unflattened; then
 		echo "Warning: device level LVS may be incomplete due to these unflattened cell(s): " |
 			tee -a $WORK_ROOT/lvs.report |
 			tee -a $WORK_ROOT/lvs.log
