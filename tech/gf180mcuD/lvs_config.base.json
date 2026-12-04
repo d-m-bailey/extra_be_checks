@@ -2,11 +2,17 @@
 	"EXTRACT_FLATGLOB": [
 		"*diode_pd2nw_06v0_*[A-Z]*",
 		"*diode_nd2ps_06v0_*[A-Z]*",
+		"*diode_pd2nw$*",
+		"*diode_nd2ps$*",
 		"*nmos_*_*[A-Z]*",
-		"*nmos_*_*[A-Z]*",
+		"*nfet_*_*[A-Z]*",
+		"*nfet$*",
 		"*mim_*_*[A-Z]*",
+		"*cap_mim$*",
 		"*ppolyf_u_*[A-Z]*",
-		"*pmos_*_*[A-Z]*"
+		"*pmos_*_*[A-Z]*",
+		"*pfet_*_*[A-Z]*",
+		"*pfet$*"
 	],
 	"EXTRACT_ABSTRACT": [
 		"*__fill_*",

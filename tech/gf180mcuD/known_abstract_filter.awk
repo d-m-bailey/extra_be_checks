@@ -1,5 +1,7 @@
+/__fill_[1248]/ {next} # ignore abstract devices
 /__filltie/ {next} # ignore abstract devices
 /__endcap/ {next}
+/__brk5/ {next}
 /pfet_06v0/ {next} # ignore primitive devices
 /nfet_06v0/ {next} # ignore primitive devices
 /pfet_05v0/ {next} # ignore primitive devices
@@ -8,6 +10,7 @@
 /nfet_03v3/ {next} # ignore primitive devices
 /pnp_05p00x00p42/ {next} # ignore primitive devices
 /cap_nmos_06v0/ {next} # ignore primitive devices
+/cap_nmos_03v3_b/ {next} # ignore primitive devices
 /ppolyf_u/ {next} # ignore primitive devices
 /cap_mim/ {next} # ignore primitive devices
 { print }
