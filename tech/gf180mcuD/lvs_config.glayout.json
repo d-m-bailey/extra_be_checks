@@ -1,0 +1,19 @@
+{
+	"EXTRACT_FLATGLOB": [
+		"*c_route_*",
+		"*L_route_*",
+		"*rectangle_*",
+		"*via_stack*",
+		"*mim_cap_b*",
+		"*transformed*",
+		"*Unnamed*",
+		"*mimcap_b*",
+		"*xm*"
+	],
+	"LVS_NOFLATTEN": [
+		""
+	],
+	"LVS_IGNORE": [
+		""
+	]
+}

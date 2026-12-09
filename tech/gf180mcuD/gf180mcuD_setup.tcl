@@ -324,15 +324,24 @@ lappend devices cap_mim_2f0_m4m5_noshield
 foreach dev $devices {
     if {[lsearch $cells1 $dev] >= 0} {
 	property "-circuit1 $dev" parallel enable
-	property "-circuit1 $dev" tolerance {c_width 0.01} {c_length 0.01}
+        property "-circuit1 $dev" derive area c_width c_length
+        property "-circuit1 $dev" derive perimeter c_width c_length
+        property "-circuit1 $dev" parallel {area add}
+        property "-circuit1 $dev" parallel {perimeter add}
+        property "-circuit1 $dev" tolerance {area 0.01} {perimeter 0.01}
+
 	# Ignore these properties
-	property "-circuit1 $dev" delete par1
+	property "-circuit1 $dev" delete par1 c_width c_length
     }
     if {[lsearch $cells2 $dev] >= 0} {
 	property "-circuit2 $dev" parallel enable
-	property "-circuit2 $dev" tolerance {c_width 0.01} {c_length 0.01}
+        property "-circuit2 $dev" derive area c_width c_length
+        property "-circuit2 $dev" derive perimeter c_width c_length
+        property "-circuit2 $dev" parallel {area add}
+        property "-circuit2 $dev" parallel {perimeter add}
+        property "-circuit2 $dev" tolerance {area 0.01} {perimeter 0.01}
 	# Ignore these properties
-	property "-circuit2 $dev" delete par1
+	property "-circuit2 $dev" delete par1 c_width c_length
     }
 }
 

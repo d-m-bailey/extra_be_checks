@@ -114,14 +114,23 @@ rm -rf $EXT_DIR
 mkdir -p $EXT_DIR
 
 # sed options to change glob style string with '?' and '"' to regex string
-GLOB_TO_REGEX="-e s/\?/./g -e s/\*/.*/g -e s/^/^/ -e s/$/$/"
+#GLOB_TO_REGEX='-e s/\?/./g -e s/\*/.*/g -e /\*$/!{p;s/$/$.*/;} -e s/^/^/ -e s/$/$/'
+GLOB_TO_REGEX=(
+	-e '/^[[:space:]]*$/d' 
+	-e 's/\?/./g' 
+	-e 's/\*/.*/g' 
+	-e 's/^/^/'
+	-e '/[^\*]$/{s/.*/&$/;p;s/\$$/\\$.*/;}'
+	-e 's/$/$/'
+)
 
 # create work flatglob file based on actual cells used (pseudo globbing)
 # Will work with wildcards directly, but use pseudo globbing to check later.
 echo $EXTRACT_FLATGLOB |
 	sed 's/  */\n/g' >$EXT_DIR/flatglob
 if [[ -f $WORK_ROOT/layout.cells ]]; then
-	sed $GLOB_TO_REGEX $EXT_DIR/flatglob |
+	sed "${GLOB_TO_REGEX[@]}" $EXT_DIR/flatglob |
+		tee $EXT_DIR/flatglob.grep |
 		grep -f - $WORK_ROOT/layout.cells >$EXT_DIR/flatglob.glob
 else
 	cp $EXT_DIR/flatglob $EXT_DIR/flatglob.glob
@@ -131,7 +140,8 @@ fi
 echo $EXTRACT_ABSTRACT |
 	sed 's/  */\n/g' >$EXT_DIR/abstract
 if [[ -f $WORK_ROOT/layout.cells ]]; then
-	sed $GLOB_TO_REGEX $EXT_DIR/abstract |
+	sed "${GLOB_TO_REGEX[@]}" $EXT_DIR/abstract |
+		tee $EXT_DIR/abstract.grep |
 		grep -f - $WORK_ROOT/layout.cells >$EXT_DIR/abstract.glob
 else
 	cp $EXT_DIR/abstract $EXT_DIR/abstract.glob
@@ -141,14 +151,15 @@ fi
 echo $EXTRACT_CREATE_SUBCUT |
 	sed 's/  */\n/g' >$EXT_DIR/subcut
 if [[ -f $WORK_ROOT/layout.cells ]]; then
-	sed $GLOB_TO_REGEX $EXT_DIR/subcut |
+	sed "${GLOB_TO_REGEX[@]}" $EXT_DIR/subcut |
+		tee $EXT_DIR/subcut.grep |
 		grep -f - $WORK_ROOT/layout.cells >$EXT_DIR/subcut.glob
 else
 	cp $EXT_DIR/subcut $EXT_DIR/subcut.glob
 fi
 
 # Add any cells that should be flattened before extraction to 'flatten'.
-export FLATGLOB_CELLS="$(cat $EXT_DIR/flatglob.glob 2>/dev/null | grep -v '^#')"
+export FLATGLOB_FILE=$EXT_DIR/flatglob.glob
 # Add any empty cells that should be extracted as black-boxes to 'abstract'.
 export ABSTRACT_CELLS="$(cat $EXT_DIR/abstract.glob 2>/dev/null | grep -v '^#')"
 # Add any cells that should be have a subcut layer added.
@@ -199,8 +210,16 @@ undo disable
 locking disable
 
 # Flatglob cells here too because may effect abstract connections (ex: sky130_ef_io__corner_pad)
-foreach cell { $FLATGLOB_CELLS } {
-	gds flatglob \$cell
+if {[file exists "$FLATGLOB_FILE"]} {
+	set fp [open "$FLATGLOB_FILE" r]
+	while {[gets \$fp cell] >= 0} {
+		set cell [string trim \$cell]
+		if {\$cell eq "" || [string match "#*" \$cell]} {
+			continue
+		}
+		gds flatglob \$cell
+	}
+	close \$fp
 }
 
 set last_time [orig_clock seconds]
@@ -348,9 +367,20 @@ foreach cell { $ABSTRACT_CELLS } { ;# Load abstract cells
 	}
 }
 
-foreach cell { $FLATGLOB_CELLS } {
-	gds flatglob \$cell
+set flatglob_cells {}
+if {[file exists "$FLATGLOB_FILE"]} {
+	set fp [open "$FLATGLOB_FILE" r]
+	while {[gets \$fp cell] >= 0} {
+		set cell [string trim \$cell]
+		if {\$cell eq "" || [string match "#*" \$cell]} {
+			continue
+		}
+		gds flatglob \$cell
+		lappend flatglob_cells \$cell
+	}
+	close \$fp
 }
+
 # list cells to be flattened
 puts "Flattening [string map {" " "\n"} [gds flatglob]]"
 gds flatten 5 ;# Flattens cells with few layers
@@ -363,7 +393,7 @@ puts "\nTIME: read GDS: [orig_clock format [expr {\$current_time - \$last_time}]
 set last_time \$current_time
 
 set flatglob_error 0
-foreach cell { $FLATGLOB_CELLS } { ;# Check for unflattened flatglob cells.
+foreach cell \$flatglob_cells { ;# Check for unflattened flatglob cells.
 	if { [llength [cellname list children \$cell]] > 0 } {
 		set flatglob_error 1
 		puts "Could not flatten \$cell because it contains [llength [cellname list children \$cell]] subcells:"
