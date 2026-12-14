@@ -33,6 +33,7 @@
 		""
 	],
 	"LVS_SPICE_FILES": [
+		"$LVS_ROOT/spice/gf180mcu.dummy.spice",
 		"$PDK_ROOT/$PDK/libs.ref/$STD_CELL_LIBRARY/spice/*.spice"
 	],
 	"LVS_VERILOG_FILES": [
