@@ -1,4 +1,4 @@
 * dummy devices
-.subckt dummy_nmos_3p3 VSS
+.subckt dummy_nmos_3v3 VSS
 X0 VSS VSS VSS VSS nfet_3v3 W=1 L=1
 .ends
