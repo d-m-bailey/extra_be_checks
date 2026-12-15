@@ -3,6 +3,7 @@
 		"esd_nd2ps",
 		"esd_pd2nw",
 		"esd_rpoly",
+		"*__chipathon_logo__nfet*",
 		"*diode_pd2nw_06v0_*[A-Z]*",
 		"*diode_nd2ps_06v0_*[A-Z]*",
 		"diode_pd2nw",
@@ -24,7 +25,6 @@
 		"*__filltie*"
 	],
 	"LVS_FLATTEN": [
-		"*__chipathon_logo__nfet*",
 		"*__endcap*"
 	],
 	"LVS_NOFLATTEN": [
