@@ -24,6 +24,7 @@
 		"*__filltie*"
 	],
 	"LVS_FLATTEN": [
+		"*__chipathon_logo__nfet*",
 		"*__endcap*"
 	],
 	"LVS_NOFLATTEN": [
