@@ -1,4 +1,7 @@
 /__fill_[1248]/ {next} # ignore abstract devices
+/__fill_16/ {next} # ignore abstract devices
+/__fill_32/ {next} # ignore abstract devices
+/__fill_64/ {next} # ignore abstract devices
 /__filltie/ {next} # ignore abstract devices
 /__endcap/ {next}
 /__brk5/ {next}
@@ -15,5 +18,6 @@
 /cap_nmos_03v3/ {next} # ignore primitive devices
 /cap_nmos_03v3_b/ {next} # ignore primitive devices
 /ppolyf_u/ {next} # ignore primitive devices
+/ppolyf_s/ {next} # ignore primitive devices
 /cap_mim/ {next} # ignore primitive devices
 { print }
