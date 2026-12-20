@@ -5,7 +5,7 @@
 /__filltie/ {next} # ignore abstract devices
 /__endcap/ {next}
 /__brk5/ {next}
-/rm[234]/ {next} # ignore primitive devices
+/rm[1234]/ {next} # ignore primitive devices
 /tm11k/ {next} # ignore primitive devices
 /pfet_06v0/ {next} # ignore primitive devices
 /nfet_06v0/ {next} # ignore primitive devices
