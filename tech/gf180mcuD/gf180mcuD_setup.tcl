@@ -27,6 +27,7 @@ set cells2 [cells list -all -circuit2]
 
 set devices {}
 lappend devices nwell_1p5
+lappend devices nwell
 lappend devices ppolyf_u
 lappend devices npolyf_u
 lappend devices ppolyf_s
