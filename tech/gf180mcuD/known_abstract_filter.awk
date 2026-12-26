@@ -17,6 +17,7 @@
 /cap_nmos_06v0/ {next} # ignore primitive devices
 /cap_nmos_03v3/ {next} # ignore primitive devices
 /cap_nmos_03v3_b/ {next} # ignore primitive devices
+/nwell/ {next} # ignore primitive devices
 /ppolyf_u/ {next} # ignore primitive devices
 /ppolyf_s/ {next} # ignore primitive devices
 /cap_mim/ {next} # ignore primitive devices
