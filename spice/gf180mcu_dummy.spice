@@ -2,6 +2,6 @@
 .subckt CHIPATHON_EXTRA VSS
 X0 VSS VSS VSS VSS nfet_03v3 W=1e-6 L=1e-6
 X1 VSS VSS VSS VSS pfet_03v3 W=1e-6 L=1e-6
-X2 VSS VSS VSS ppolyf_u_1k r_width=1e-6 r_length=1e-6
-X3 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1e-6 r_length=1e-6
+X2 VSS VSS VSS ppolyf_u_1k r_width=1e-6 r_length=2e-6
+X3 VSS VSS VSS ppolyf_u_1k_6p0 r_width=1e-6 r_length=2e-6
 .ends
